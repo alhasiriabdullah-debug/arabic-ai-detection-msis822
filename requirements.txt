@@ -12,3 +12,4 @@ python-bidi==0.4.2
 scikit-learn==1.2.2
 torch==2.2.2
 stanza==1.8.1
+transformers==4.44.2
