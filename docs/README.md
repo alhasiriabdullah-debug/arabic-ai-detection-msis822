@@ -77,13 +77,19 @@ I also measured five features of writing style:
 
 The style rows matched the text rows in each set, and the five columns had no missing values. I scaled these columns using the maximum absolute values from training. I added them to the 20,000 TF-IDF columns.
 
-| Set | Texts | Combined features per text |
-| --- | ---: | ---: |
-| Training | 25,566 | 20,005 |
-| Validation | 5,430 | 20,005 |
-| Test | 5,473 | 20,005 |
+TF-IDF measures the importance of words and word pairs, and the five style features describe how an abstract is written. I also wanted features that use the surrounding words, so I used [Arabic BERT Mini](https://huggingface.co/asafaya/bert-mini-arabic/tree/aa66a0dafdb30f08882b4f0603a81c74af3d7ba1). The mini model runs on my CPU. I used it as a separate feature set and kept its weights fixed.
+
+I gave BERT the original Arabic text. The input limit was 256 tokens per abstract, including the special tokens. For longer abstracts I used the first part that fit. I averaged the last-layer vectors for the text tokens, leaving out padding and special tokens. This gave me 256 numbers per abstract.
+
+| Set | Texts | TF-IDF + style features per text | BERT features per text |
+| --- | ---: | ---: | ---: |
+| Training | 25,566 | 20,005 | 256 |
+| Validation | 5,430 | 20,005 | 256 |
+| Test | 5,473 | 20,005 | 256 |
 
 The style tables are saved locally in `data/processed/stylometry/`. The combined sparse matrices, row indices, fitted vectorizer, and scaler are in `data/processed/combined_features/`.
+
+The BERT files are `train.npz`, `validation.npz`, and `test.npz` in `data/processed/bert_embeddings/`. Each file includes the vectors, their row indices, and the model settings. The code saves progress every 256 texts so it can resume after an interruption.
 
 ## Running the Notebooks
 
@@ -103,8 +109,8 @@ For Phase 3, download the Arabic Stanza resources once in the `msis822` environm
 python -c "import stanza; stanza.download('ar', processors='tokenize,mwt,pos')"
 ```
 
-The Phase 3 notebook is `notebooks/feature_engineering.ipynb`. It calls the functions in [feature_engineering.py](../src/feature_engineering.py), [style_tables.py](../src/style_tables.py), and [combined_features.py](../src/combined_features.py).
+Open the [Phase 3 notebook](../notebooks/feature_engineering.ipynb) in the `notebooks/` folder after running Phase 2. The functions for TF-IDF and writing style are in [feature_engineering.py](../src/feature_engineering.py), [style_tables.py](../src/style_tables.py), and [combined_features.py](../src/combined_features.py). The BERT encoder is in [bert_features.py](../src/bert_features.py), and [bert_tables.py](../src/bert_tables.py) saves the vectors for each split. The first BERT run downloads the model and tokenizer.
 
 ## Current Progress
 
-The TF-IDF and writing-style features are ready for all three sets. BERT embeddings and model training are still to come.
+Phase 3 feature extraction is complete for all 36,469 texts. The next step is to train a baseline classifier and compare models on the validation set. I will use the test set for the final evaluation.
