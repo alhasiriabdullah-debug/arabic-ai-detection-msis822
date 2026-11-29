@@ -61,6 +61,30 @@ I used the training data to compare text lengths, common words, two-word phrases
 
 The processed data is saved locally in `data/processed/`. The figures are in `reports/figures/`.
 
+## Phase 3: Feature Engineering
+
+I kept the same training, validation, and test sets from Phase 2. I used the normalized text to build TF-IDF features for single words and pairs of words. I fitted TF-IDF on the training set and used the same vocabulary for validation and test.
+
+I also measured five features of writing style:
+
+| Feature | What I counted |
+| --- | --- |
+| Whitespace ratio | Whitespace characters divided by all characters in the original text |
+| Words used twice | Distinct words used exactly twice divided by all distinct words in the normalized text |
+| Punctuation types per character | Different punctuation marks divided by all characters in the original text |
+| Sentence count | Sentences based on punctuation and line breaks |
+| Proper noun count | Words tagged as proper nouns by Stanza in the original Arabic text |
+
+The style rows matched the text rows in each set, and the five columns had no missing values. I scaled these columns using the maximum absolute values from training. I added them to the 20,000 TF-IDF columns.
+
+| Set | Texts | Combined features per text |
+| --- | ---: | ---: |
+| Training | 25,566 | 20,005 |
+| Validation | 5,430 | 20,005 |
+| Test | 5,473 | 20,005 |
+
+The style tables are saved locally in `data/processed/stylometry/`. The combined sparse matrices, row indices, fitted vectorizer, and scaler are in `data/processed/combined_features/`.
+
 ## Running the Notebooks
 
 I used Python 3.8.20. The packages are listed in [requirements.txt](../requirements.txt), and the Conda environment is in [environment.yml](../environment.yml).
@@ -73,6 +97,14 @@ From the project folder, run:
 
 Run [notebooks/data_acquisition.ipynb](../notebooks/data_acquisition.ipynb) for Phase 1, then [notebooks/data_preprocessing_eda.ipynb](../notebooks/data_preprocessing_eda.ipynb) for Phase 2. The dataset is loaded from Hugging Face. The Phase 2 notebook also needs the NLTK stopwords data, which I downloaded when running it.
 
+For Phase 3, download the Arabic Stanza resources once in the `msis822` environment:
+
+```bash
+python -c "import stanza; stanza.download('ar', processors='tokenize,mwt,pos')"
+```
+
+The Phase 3 notebook is `notebooks/feature_engineering.ipynb`. It calls the functions in [feature_engineering.py](../src/feature_engineering.py), [style_tables.py](../src/style_tables.py), and [combined_features.py](../src/combined_features.py).
+
 ## Current Progress
 
-I have completed the data preparation and exploration for Phase 2. Model training is the next step.
+The TF-IDF and writing-style features are ready for all three sets. BERT embeddings and model training are still to come.
