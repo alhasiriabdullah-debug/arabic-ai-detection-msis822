@@ -68,3 +68,45 @@ def build_stylometric_features(train, validation, test):
         ])
 
     return extract(train), extract(validation), extract(test)
+
+
+def load_arabic_pos_model():
+    """Load Stanza's Arabic tokenizer and POS tagger on CPU.
+
+    Install stanza and its Arabic tokenize/mwt/pos resources before calling.
+    """
+    import stanza
+
+    return stanza.Pipeline(
+        lang="ar",
+        processors="tokenize,mwt,pos",
+        use_gpu=False,
+        download_method=None,
+    )
+
+
+def count_proper_nouns(frame, nlp, batch_size=16):
+    """Count Arabic words with the UPOS tag PROPN in each original text."""
+    import stanza
+
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive")
+    if "text_raw" not in frame.columns:
+        raise ValueError("The input needs a text_raw column")
+
+    values = frame["text_raw"].fillna("").astype(str).tolist()
+    counts = []
+    for start in range(0, len(values), batch_size):
+        documents = [
+            stanza.Document([], text=text)
+            for text in values[start:start + batch_size]
+        ]
+        tagged = nlp(documents)
+        if len(tagged) != len(documents):
+            raise RuntimeError("The POS tagger returned a different document count")
+        counts.extend(
+            sum(word.upos == "PROPN" for sent in doc.sentences for word in sent.words)
+            for doc in tagged
+        )
+
+    return pd.Series(counts, index=frame.index, name="proper_noun_count", dtype="int64")
