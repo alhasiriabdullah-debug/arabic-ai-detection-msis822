@@ -30,6 +30,7 @@ if str(project_dir) not in sys.path:
     sys.path.insert(0, str(project_dir))
 
 from src.data_preparation import (
+    run_phase2_pipeline,
     get_labels,
     load_bert_embedding_splits,
     load_processed_splits,
