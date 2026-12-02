@@ -1,6 +1,8 @@
 """Data loading and validation functions for the Arabic text project."""
 
 from pathlib import Path
+from collections import Counter
+from functools import lru_cache
 from typing import Dict, Iterable, Tuple, Union
 
 import numpy as np
