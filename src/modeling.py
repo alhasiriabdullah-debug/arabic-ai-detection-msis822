@@ -108,3 +108,41 @@ def evaluate_selected_model(model, model_name, X_test, y_test, feature_set):
     results = evaluate_models({model_name: model}, X_test, y_test, "test")
     results.insert(0, "feature_set", feature_set)
     return results
+
+def train_bert_and_evaluate(
+    X_train,
+    y_train,
+    X_validation,
+    y_validation,
+    output_dir=None,
+    random_state=42,
+):
+    """Train classifiers that accept dense BERT embeddings."""
+    models = {
+        "bert_logistic_regression": LogisticRegression(
+            max_iter=1000,
+            class_weight="balanced",
+            solver="lbfgs",
+            random_state=random_state,
+        ),
+        "bert_linear_svm": LinearSVC(
+            class_weight="balanced",
+            max_iter=2000,
+            random_state=random_state,
+        ),
+    }
+    for model in models.values():
+        model.fit(X_train, y_train)
+
+    results = evaluate_models(
+        models, X_validation, y_validation, "validation"
+    )
+    results.insert(0, "feature_set", "bert")
+
+    if output_dir is not None:
+        folder = Path(output_dir)
+        folder.mkdir(parents=True, exist_ok=True)
+        results.to_csv(folder / "bert_validation_metrics.csv", index=False)
+        joblib.dump(models, folder / "bert_models.joblib")
+
+    return models, results
