@@ -1,17 +1,41 @@
-.ipynb_checkpoints/
+# Python
 __pycache__/
-.DS_Store
+*.py[cod]
+*.so
+*.egg-info/
+.venv/
+venv/
 .env
 .env.*
 
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Large and local data
 data/raw/*
+!data/raw/README.md
 !data/raw/.gitkeep
-
 data/processed/*
+!data/processed/README.md
 !data/processed/.gitkeep
-
 data/external/*
+!data/external/README.md
 !data/external/.gitkeep
 
+# Local models and caches
 models/*
+!models/README.md
 !models/.gitkeep
+*.joblib
+*.pkl
+*.npz
+*.npy
+
+# Local reports and temporary files
+*.log
