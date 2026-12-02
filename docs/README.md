@@ -101,7 +101,7 @@ From the project folder, run:
 2. `conda activate msis822`
 3. `jupyter notebook`
 
-Run [notebooks/data_acquisition.ipynb](../notebooks/data_acquisition.ipynb) for Phase 1, then [notebooks/data_preprocessing_eda.ipynb](../notebooks/data_preprocessing_eda.ipynb) for Phase 2. The dataset is loaded from Hugging Face. The Phase 2 notebook also needs the NLTK stopwords data, which I downloaded when running it.
+Run [notebooks/data_acquisition.ipynb](../notebooks/01_data_acquisition.ipynb) for Phase 1, then [notebooks/data_preprocessing_eda.ipynb](../notebooks/02_data_preprocessing_eda.ipynb) for Phase 2. The dataset is loaded from Hugging Face. The Phase 2 notebook also needs the NLTK stopwords data, which I downloaded when running it.
 
 For Phase 3, download the Arabic Stanza resources once in the `msis822` environment:
 
@@ -109,7 +109,7 @@ For Phase 3, download the Arabic Stanza resources once in the `msis822` environm
 python -c "import stanza; stanza.download('ar', processors='tokenize,mwt,pos')"
 ```
 
-Open the [Phase 3 notebook](../notebooks/feature_engineering.ipynb) in the `notebooks/` folder after running Phase 2. The functions for TF-IDF and writing style are in [feature_engineering.py](../src/feature_engineering.py), [style_tables.py](../src/style_tables.py), and [combined_features.py](../src/combined_features.py). The BERT encoder is in [bert_features.py](../src/bert_features.py), and [bert_tables.py](../src/bert_tables.py) saves the vectors for each split. The first BERT run downloads the model and tokenizer.
+Open the [Phase 3 notebook](../notebooks/03_feature_engineering.ipynb) in the `notebooks/` folder after running Phase 2. The functions for TF-IDF and writing style are in [feature_engineering.py](../src/feature_engineering.py), [style_tables.py](../src/style_tables.py), and [combined_features.py](../src/combined_features.py). The BERT encoder is in [bert_features.py](../src/bert_features.py), and [bert_tables.py](../src/bert_tables.py) saves the vectors for each split. The first BERT run downloads the model and tokenizer.
 
 ## Phase 4: Model Building and Evaluation
 
@@ -129,4 +129,4 @@ The confusion matrices and ROC curve are saved under `reports/figures/`. The met
 
 ## Current Progress
 
-Phase 3 feature extraction and the main Phase 4 model comparison are complete. The next step is to review the final figures, save the notebook, and push the final Phase 4 progress to GitHub.
+Phase 3 feature extraction and Phase 4 model comparison are complete. Open [the Phase 4 notebook](../notebooks/04_modeling_evaluation.ipynb) to reproduce model training and evaluation.
