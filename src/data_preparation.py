@@ -3,7 +3,9 @@
 from pathlib import Path
 from typing import Iterable, Tuple, Union
 
+import numpy as np
 import pandas as pd
+from scipy import sparse
 
 
 PathLike = Union[str, Path]
@@ -53,3 +55,21 @@ def get_labels(frame: pd.DataFrame) -> pd.Series:
     if not labels.isin([0, 1]).all():
         raise ValueError("Labels must be 0 or 1.")
     return labels
+
+def load_sparse_feature_splits(data_dir: PathLike) -> Tuple[object, object, object]:
+    """Load the saved TF-IDF and style sparse matrices."""
+    folder = Path(data_dir) / "combined_features"
+    return tuple(
+        sparse.load_npz(folder / f"{name}.npz")
+        for name in ("train", "validation", "test")
+    )  # type: ignore[return-value]
+
+
+def load_bert_embedding_splits(data_dir: PathLike) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Load saved BERT embeddings in train, validation, and test order."""
+    folder = Path(data_dir) / "bert_embeddings"
+    embeddings = []
+    for name in ("train", "validation", "test"):
+        with np.load(folder / f"{name}.npz", allow_pickle=False) as saved:
+            embeddings.append(saved["embeddings"])
+    return tuple(embeddings)  # type: ignore[return-value]
