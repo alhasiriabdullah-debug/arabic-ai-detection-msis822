@@ -5,12 +5,14 @@ The notebooks run this file once with:
 """
 
 import sys
+import time
 from pathlib import Path
 
 import joblib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import sklearn
 from scipy import sparse
 
 project_dir = Path.cwd().resolve()
