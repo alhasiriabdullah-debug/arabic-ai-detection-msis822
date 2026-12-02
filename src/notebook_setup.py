@@ -27,6 +27,12 @@ figures_dir = project_dir / "reports" / "figures"
 if str(project_dir) not in sys.path:
     sys.path.insert(0, str(project_dir))
 
+from src.data_preparation import (
+    get_labels,
+    load_bert_embedding_splits,
+    load_processed_splits,
+    load_sparse_feature_splits,
+)
 from src.feature_engineering import (
     build_stylometric_features,
     build_tfidf_features,
