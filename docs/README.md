@@ -111,6 +111,22 @@ python -c "import stanza; stanza.download('ar', processors='tokenize,mwt,pos')"
 
 Open the [Phase 3 notebook](../notebooks/feature_engineering.ipynb) in the `notebooks/` folder after running Phase 2. The functions for TF-IDF and writing style are in [feature_engineering.py](../src/feature_engineering.py), [style_tables.py](../src/style_tables.py), and [combined_features.py](../src/combined_features.py). The BERT encoder is in [bert_features.py](../src/bert_features.py), and [bert_tables.py](../src/bert_tables.py) saves the vectors for each split. The first BERT run downloads the model and tokenizer.
 
+## Phase 4: Model Building and Evaluation
+
+I trained three traditional classifiers using the TF-IDF and style features: Logistic Regression, Linear SVM, and Naive Bayes. I used the validation set to compare the models and kept the test set for the final evaluation.
+
+| Model | Validation F1 | Validation ROC-AUC |
+| --- | ---: | ---: |
+| Linear SVM | 0.9920 | 0.9977 |
+| Logistic Regression | 0.9869 | 0.9969 |
+| Naive Bayes | 0.9741 | 0.9909 |
+
+Linear SVM was the best model on the validation set. On the held-out test set, it achieved 98.65% accuracy, 99.72% precision, 98.81% recall, 99.26% F1, and 99.70% ROC-AUC.
+
+I also tested the 256-dimensional Arabic BERT embeddings with Linear SVM and Logistic Regression. The BERT Linear SVM achieved 98.49% F1 and 99.50% ROC-AUC on the test set. In this experiment, the TF-IDF and style feature set performed better than BERT embeddings alone.
+
+The confusion matrices and ROC curve are saved under `reports/figures/`. The metric tables are saved under `reports/metrics/`. The test set was used only after selecting the model using validation results.
+
 ## Current Progress
 
-Phase 3 feature extraction is complete for all 36,469 texts. The next step is to train a baseline classifier and compare models on the validation set. I will use the test set for the final evaluation.
+Phase 3 feature extraction and the main Phase 4 model comparison are complete. The next step is to review the final figures, save the notebook, and push the final Phase 4 progress to GitHub.
