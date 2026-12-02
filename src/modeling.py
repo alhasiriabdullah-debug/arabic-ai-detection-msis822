@@ -127,7 +127,8 @@ def train_bert_and_evaluate(
         ),
         "bert_linear_svm": LinearSVC(
             class_weight="balanced",
-            max_iter=2000,
+            dual=False,
+            max_iter=10000,
             random_state=random_state,
         ),
     }
