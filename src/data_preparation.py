@@ -101,8 +101,6 @@ def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, pd.D
     if not (project_dir / "requirements.txt").is_file():
         raise ValueError("project_dir must be the repository root.")
     print("Project folder:", project_dir)
-    from datasets import load_dataset
-    import pandas as pd
     
     dataset = load_dataset(
         "KFUPM-JRCAI/arabic-generated-abstracts"
@@ -252,7 +250,6 @@ def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, pd.D
     print("Groups after linking:", len(set(group_map.values())))
     print("Split groups in clean data:", clean_texts["split_group_id"].nunique())
     print("Texts crossing split groups:", int(remaining_cross_groups))
-    import numpy as np
     
     group_ids = np.sort(clean_texts["split_group_id"].unique())
     rng = np.random.default_rng(42)
@@ -303,8 +300,6 @@ def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, pd.D
     
     display(split_summary)
     print("Group and exact-text overlap checks passed.")
-    import re
-    import unicodedata
     
     diacritics_pattern = re.compile(
         r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]"
@@ -386,15 +381,11 @@ def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, pd.D
         .size()
         .unstack(fill_value=0)
     )
-    import nltk
     print("Download successful:", nltk.download("stopwords", quiet=True))
     
-    from nltk.corpus import stopwords
-    from nltk.stem.isri import ISRIStemmer
     
     print("Arabic stopwords:", len(stopwords.words("arabic")))
     print("ISRI example:", ISRIStemmer().stem("المدارس"))
-    from functools import lru_cache
     
     arabic_stopwords = {
         normalize_arabic(word)
@@ -523,7 +514,6 @@ def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, pd.D
     print("Texts without Arabic words:",
           int(eda_train["word_count"].eq(0).sum()))
     display(eda_summary)
-    from collections import Counter
     
     function_words = [
         normalize_arabic(word)
@@ -579,7 +569,6 @@ def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, pd.D
     display(function_table)
     print("Punctuation marks per 1,000 Arabic words:")
     display(punctuation_table)
-    from collections import Counter
     
     def is_content_word(word):
         return len(word) >= 3 and word not in arabic_stopwords
@@ -626,13 +615,6 @@ def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, pd.D
     display(top_unigrams)
     print("Top adjacent two-word phrases by class:")
     display(top_bigrams)
-    from pathlib import Path
-    from collections import Counter
-    import matplotlib.pyplot as plt
-    from matplotlib import font_manager
-    from wordcloud import WordCloud
-    import arabic_reshaper
-    from bidi.algorithm import get_display
     
     font_path = font_manager.findfont(
         font_manager.FontProperties(family="DejaVu Sans"),
@@ -678,8 +660,6 @@ def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, pd.D
     fig.savefig(figure_path, dpi=160, bbox_inches="tight")
     plt.show()
     print("Saved figure:", figure_path.resolve())
-    from pathlib import Path
-    import matplotlib.pyplot as plt
     
     human_lengths = eda_train.loc[eda_train["label"] == 0, "word_count"]
     ai_lengths = eda_train.loc[eda_train["label"] == 1, "word_count"]
@@ -717,7 +697,6 @@ def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, pd.D
     
     print("Saved figure:", figure_path.resolve())
     print("Texts over 400 words:", (human_lengths > 400).sum() + (ai_lengths > 400).sum())
-    from pathlib import Path
     
     output_dir = project_dir / "data" / "processed"
     output_dir.mkdir(parents=True, exist_ok=True)
