@@ -1,0 +1,55 @@
+"""Common notebook setup for the MSIS822 project.
+
+The notebooks run this file once with:
+    %run ../src/notebook_setup.py
+"""
+
+import sys
+from pathlib import Path
+
+import joblib
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from scipy import sparse
+
+project_dir = Path.cwd().resolve()
+if project_dir.name == "notebooks":
+    project_dir = project_dir.parent
+
+if not (project_dir / "requirements.txt").is_file():
+    raise RuntimeError("Open Jupyter from the project folder or its notebooks folder.")
+
+data_dir = project_dir / "data" / "processed"
+metrics_dir = project_dir / "reports" / "metrics"
+figures_dir = project_dir / "reports" / "figures"
+
+if str(project_dir) not in sys.path:
+    sys.path.insert(0, str(project_dir))
+
+from src.feature_engineering import (
+    build_stylometric_features,
+    build_tfidf_features,
+    count_proper_nouns,
+    load_arabic_pos_model,
+)
+from src.style_tables import build_style_tables
+from src.combined_features import build_combined_features
+from src.bert_features import encode_bert_texts, load_arabic_bert, run_bert_pilot
+from src.bert_tables import build_bert_tables
+from src.modeling import (
+    build_candidate_models,
+    evaluate_models,
+    evaluate_selected_model,
+    select_best_model,
+    train_and_evaluate,
+    train_bert_and_evaluate,
+)
+from src.evaluation import (
+    combine_metric_tables,
+    save_confusion_matrix,
+    save_roc_curves,
+)
+
+print("Notebook setup loaded")
+print("Project folder:", project_dir)
