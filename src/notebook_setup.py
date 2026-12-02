@@ -32,6 +32,7 @@ from src.data_preparation import (
     load_bert_embedding_splits,
     load_processed_splits,
     load_sparse_feature_splits,
+    validate_splits,
 )
 from src.feature_engineering import (
     build_stylometric_features,
