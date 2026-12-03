@@ -89,7 +89,7 @@ def load_bert_embedding_splits(data_dir: PathLike) -> Tuple[np.ndarray, np.ndarr
     return tuple(embeddings)  # type: ignore[return-value]
 
 
-def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, pd.DataFrame]:
+def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, object]:
     """Run the complete Arabic preprocessing and EDA workflow.
 
     Args:
@@ -713,11 +713,4 @@ def run_phase2_pipeline(project_dir: PathLike, seed: int = 42) -> Dict[str, pd.D
         print(f"{split_name}: {len(cleaned)} cleaned, {len(stemmed)} stemmed")
     
     print("Saved to:", output_dir.resolve())
-    return {
-        "train": train_df,
-        "validation": validation_df,
-        "test": test_df,
-        "eda_train": eda_train,
-        "quarantined": quarantined_texts,
-        "stem_conflicts": stem_conflict_rows,
-    }
+    return locals()
