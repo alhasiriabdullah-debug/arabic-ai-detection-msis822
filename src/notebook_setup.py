@@ -65,3 +65,22 @@ from src.evaluation import (
 
 print("Notebook setup loaded")
 print("Project folder:", project_dir)
+
+from src.phase2_steps import (
+    load_phase2_dataset,
+    prepare_text_table,
+    check_data_quality,
+    quarantine_and_deduplicate,
+    link_related_groups,
+    split_by_groups,
+    normalize_arabic_text,
+    review_normalization,
+    remove_stopwords_and_stem,
+    review_stem_collisions,
+    build_eda_table,
+    compare_function_words,
+    find_common_words,
+    create_wordclouds,
+    compare_text_lengths,
+    save_prepared_data,
+)
