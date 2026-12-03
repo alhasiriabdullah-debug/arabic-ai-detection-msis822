@@ -13,6 +13,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import sklearn
+from IPython.display import Image
+from IPython.utils.io import capture_output
 from scipy import sparse
 
 project_dir = Path.cwd().resolve()
