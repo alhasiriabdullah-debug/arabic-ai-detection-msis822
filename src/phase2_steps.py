@@ -255,6 +255,7 @@ def review_stem_collisions(model_data: pd.DataFrame) -> Dict[str, Any]:
 def build_eda_table(train_df: pd.DataFrame) -> Dict[str, Any]:
     """Create text length and vocabulary features for EDA."""
     eda_train = train_df[["text_raw", "label"]].copy()
+    arabic_stopword_set = set(stopwords.words("arabic"))
     word_pattern = re.compile(r"[\u0621-\u063A\u0641-\u064A]+")
     eda_train["words"] = eda_train["text_raw"].map(word_pattern.findall)
     eda_train["word_count"] = eda_train["words"].map(len)
@@ -272,7 +273,7 @@ def build_eda_table(train_df: pd.DataFrame) -> Dict[str, Any]:
     )
     eda_train["stopword_rate"] = eda_train["words"].map(
         lambda words: (
-            sum(word in stopwords.words("arabic") for word in words) / len(words)
+            sum(word in arabic_stopword_set for word in words) / len(words)
             if words else 0
         )
     )
