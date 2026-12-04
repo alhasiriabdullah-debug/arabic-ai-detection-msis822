@@ -61,6 +61,7 @@ from src.evaluation import (
     combine_metric_tables,
     save_confusion_matrix,
     save_roc_curves,
+    save_feature_importance_chart,
 )
 
 print("Notebook setup loaded")
